@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background-color: #38b000;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+    }
+
+    #no {
+      background-color: #d00000;
+      color: white;
+      left: 50%;
+      transform: translateX(20%);
+    }
+
+    .celebrate {
+      display: none;
+    }
+
+    .celebrate h2 {
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    .celebrate img {
+      width: 250px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <h1>Hey Aldrich! 💖<br>Can you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <div class="card celebrate" id="celebrateCard">
+    <h2>YEEY, best decision ever! 🥰🎉</h2>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWZrZ3R0aWxma2Nrb3h4YWR2cHlpY3I4cWZ3MWNwM2w1ZHRzMHl3ZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Dancing celebration">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const questionCard = document.getElementById('questionCard');
+    const celebrateCard = document.getElementById('celebrateCard');
+
+    noBtn.addEventListener('mouseover', () => {
+      const cardRect = questionCard.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = cardRect.width - btnRect.width;
+      const maxY = cardRect.height - btnRect.height;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionCard.style.display = 'none';
+      celebrateCard.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
